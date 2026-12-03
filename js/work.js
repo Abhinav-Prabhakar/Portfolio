@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
    Selected work
 
-   Two lanes of bare thumbnails drifting against each other. Every
+   Three lanes of bare thumbnails drifting at different speeds. Every
    project that ships a screenshot in its README is here; where the
    README has a GIF, the tile plays it on hover.
 
@@ -14,6 +14,138 @@
   "use strict";
 
 const PROJECTS = [
+    {
+      name: "Projector",
+      url: "https://abhinav-prabhakar.github.io/Projector/",
+      img: "projector",
+      video: "projector",
+      ratio: 1440 / 946,
+      tags: ["3D", "Simulation"],
+      blurb:
+        "A photoreal cinema auditorium built entirely in code — no models, no textures, no photos — with velvet curtains, a projector beam in the haze and ten live console controls.",
+    },
+    {
+      name: "Meridian Station",
+      url: "https://abhinav-prabhakar.github.io/MeridianStation/",
+      img: "meridianstation",
+      ratio: 1440 / 810,
+      tags: ["3D", "Games"],
+      blurb:
+        "A first-person escape room sealed in 1962: nine rooms, four tokens and one blast door, lit by baked bounce at 60 fps with no game engine.",
+    },
+    {
+      name: "Rail Darshan",
+      url: "https://abhinav-prabhakar.github.io/RailDarshan/",
+      img: "raildarshan",
+      video: "raildarshan",
+      ratio: 1440 / 680,
+      tags: ["3D", "Cities"],
+      blurb:
+        "Indian Railways rebuilt in the browser — 15 trains, 14 coach interiors and five kinds of light at 60 fps, plus a station soundscape you can hear.",
+    },
+    {
+      name: "Monsoon",
+      url: "https://abhinav-prabhakar.github.io/Monsoon/",
+      img: "monsoon",
+      ratio: 1440 / 857,
+      tags: ["Data", "Maps"],
+      blurb:
+        "A dark observatory for cyclones, cloud banks and flood country, drawn on a real, zoomable map of India with live tracks and forecast cones.",
+    },
+    {
+      name: "Bengaluru Atlas",
+      url: "https://abhinav-prabhakar.github.io/BengaluruAtlas/",
+      img: "bengaluru",
+      video: "bengaluru",
+      ratio: 1440 / 900,
+      tags: ["Cities", "Data"],
+      blurb:
+        "9,362 places and 206 trails behind one travel-time dial — the map circle grows, the list reorders, and the city argues with the clock.",
+    },
+    {
+      name: "Spin",
+      url: "https://abhinav-prabhakar.github.io/Spin/",
+      img: "spin",
+      video: "spin",
+      ratio: 1440 / 900,
+      tags: ["Music", "Community"],
+      blurb:
+        "One room, one song, same beat. Share a six-character link, drop in an MP3 or a URL, and every screen hears the same second through a ten-band equalizer.",
+    },
+    {
+      name: "Aperture",
+      url: "https://abhinav-prabhakar.github.io/Aperture/",
+      img: "aperture",
+      ratio: 1440 / 900,
+      tags: ["Design", "Developer"],
+      blurb:
+        "A copy-paste UI system for scientific software: 56 elements, 26 instruments and five whole workbenches, so the lab spends its time on the science.",
+    },
+    {
+      name: "MLAtoms",
+      url: "https://abhinav-prabhakar.github.io/MLAtoms/",
+      img: "mlatoms",
+      ratio: 1440 / 900,
+      tags: ["AI", "Education"],
+      blurb:
+        "The periodic table of machine learning: one readable Python file per algorithm, every variant behind a switch, and a derivation that fits on a page.",
+    },
+    {
+      name: "DoomForge",
+      url: "https://abhinav-prabhakar.github.io/DoomForge/",
+      img: "doomforge",
+      video: "doomforge",
+      ratio: 1440 / 900,
+      tags: ["AI", "Games"],
+      blurb:
+        "A 2 M-parameter recurrent agent that explores unseen DOOM levels, fetches keys, opens locks and fights — deciding in 1.5 ms on a single CPU thread.",
+    },
+    {
+      name: "QuestionSpace",
+      url: "https://abhinav-prabhakar.github.io/QuestionSpace/",
+      img: "questionspace",
+      ratio: 1440 / 900,
+      tags: ["Education", "Games"],
+      blurb:
+        "An illustrated space quiz where every question is a planet — answer it and the world inks itself into your chart for good; miss it and the signal keeps singing.",
+    },
+    {
+      name: "Blanks",
+      url: "https://abhinav-prabhakar.github.io/Blanks/",
+      img: "blanks",
+      video: "blanks",
+      ratio: 1440 / 900,
+      tags: ["Memory", "Education"],
+      blurb:
+        "We remember what we complete. One piece of a sentence or formula disappears, you type it back, and the deck stays offline — LaTeX and all.",
+    },
+    {
+      name: "Kannada Library",
+      url: "https://abhinav-prabhakar.github.io/KannadaLibrary/",
+      img: "kannada",
+      ratio: 1440 / 900,
+      tags: ["Language", "Education"],
+      blurb:
+        "Five volumes from A1 to C1, five picture guides for Bangalore, and every word translated, romanised and glossed — 591 free pages.",
+    },
+    {
+      name: "Prince Codex",
+      url: "https://abhinav-prabhakar.github.io/PrinceCodex/",
+      img: "princecodex",
+      ratio: 1440 / 900,
+      tags: ["Editorial", "Philosophy"],
+      blurb:
+        "A field manual for presence, capability and a life worth entering — 540 trials across 13 domains, each closed by proof rather than a deadline.",
+    },
+    {
+      name: "LeetCode Rank",
+      url: "https://abhinav-prabhakar.github.io/LeetCodeRankStudy/",
+      img: "leetcoderank",
+      ratio: 1440 / 900,
+      tags: ["Data", "Education"],
+      blurb:
+        "243 live profiles, ranks 1–1,983, and the uncomfortable finding that contest rating barely tracks the problems people solve.",
+    },
     {
       name: "Teacher",
       url: "https://teacher-ten-theta.vercel.app/",
@@ -588,27 +720,31 @@ const PROJECTS = [
     return t;
   }
 
-  const third = Math.ceil(PROJECTS.length / 3);
+  /* Deal the projects across the three lanes so every row opens with
+     the newest work, rather than stacking it all in the first row. */
+  const dealt = [0, 1, 2].map((lane) =>
+    PROJECTS.filter((_, i) => i % 3 === lane)
+  );
 
   makeLane(hosts[0], {
     speed: 34,
     dir: 1,
     start: 0,
-    html: tileHTML(PROJECTS.slice(0, third)),
+    html: tileHTML(dealt[0]),
   });
 
   makeLane(hosts[1], {
     speed: 25,
-    dir: -1,
-    start: 0.45,
-    html: tileHTML(PROJECTS.slice(third, third * 2)),
+    dir: 1,
+    start: 0,
+    html: tileHTML(dealt[1]),
   });
 
   makeLane(hosts[2], {
     speed: 29,
     dir: 1,
-    start: 0.7,
-    html: tileHTML(PROJECTS.slice(third * 2)),
+    start: 0,
+    html: tileHTML(dealt[2]),
   });
 
   sizeRows();

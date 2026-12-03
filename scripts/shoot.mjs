@@ -1,6 +1,7 @@
 // Pixel-accurate screenshots via the DevTools protocol.
 // Usage: node scripts/shoot.mjs <url> <outdir> <width> <height> <scrollY,scrollY,...>
 import { spawn } from "node:child_process";
+import { readdirSync, existsSync } from "node:fs";
 import { mkdir, writeFile, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -11,9 +12,19 @@ const height = Number(nums[1] || 900);
 const scrolls = (nums[2] || "0").split(",").map(Number);
 const prefix = nums[3] || "shot";
 
+// Use whichever Playwright headless shell is installed, newest first.
+const cache = process.env.HOME + "/Library/Caches/ms-playwright";
+const candidates = readdirSync(cache)
+  .filter((d) => d.startsWith("chromium_headless_shell-"))
+  .sort((a, b) => Number(b.split("-").pop()) - Number(a.split("-").pop()))
+  .flatMap((d) => [
+    `${cache}/${d}/chrome-headless-shell-mac-arm64/chrome-headless-shell`,
+    `${cache}/${d}/chrome-mac/headless_shell`,
+  ]);
 const shell =
-  process.env.HOME +
-  "/Library/Caches/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-mac-arm64/chrome-headless-shell";
+  process.env.CHROME ||
+  candidates.find(existsSync) ||
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 const profile = await mkdtemp(join(tmpdir(), "shoot-"));
 const port = 9333 + Math.floor(Math.random() * 200);
