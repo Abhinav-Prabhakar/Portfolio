@@ -353,7 +353,7 @@ const PROJECTS = [
     },
     {
       name: "Chessbook",
-      url: "https://abhinav-prabhakar.github.io/chessbook-clone/",
+      url: "https://abhinav-prabhakar.github.io/Chessbook/",
       img: "chessbook",
       ratio: 1440 / 900,
       tags: ["Chess", "Learning"],
@@ -439,7 +439,7 @@ const PROJECTS = [
     },
     {
       name: "CampusGenie",
-      url: "https://campus-genie-ivory.vercel.app",
+      url: "https://github.com/Abhinav-Prabhakar/CampusGenie",
       img: "campusgenie",
       ratio: 1012 / 1082,
       tags: ["AI", "Education"],
