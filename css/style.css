@@ -594,6 +594,10 @@ body {
   display: flex;
   overflow: clip;
   padding-block: 5px;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0,
@@ -617,6 +621,16 @@ body {
   will-change: transform;
 }
 
+.lane.is-dragging,
+.lane.is-dragging a {
+  cursor: grabbing;
+}
+
+/* while the belt is held it is one object, not a row of links */
+.sheet.is-dragging .tick {
+  pointer-events: none;
+}
+
 .tick__group {
   display: flex;
   align-items: stretch;
@@ -638,6 +652,10 @@ body {
   display: block;
   color: inherit;
   text-decoration: none;
+  cursor: inherit;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .tile__shot {
@@ -742,6 +760,10 @@ body {
     .lane:has(.tile:hover) .tile:hover + .tile {
       opacity: 0.6;
     }
+  }
+
+  .sheet.is-dragging .lane:hover .tile {
+    opacity: 1;
   }
 
   .tile:hover .tile__shot {
@@ -863,6 +885,15 @@ body {
 
   .lane {
     display: contents;
+  }
+
+  .lane {
+    cursor: auto;
+    touch-action: auto;
+  }
+
+  .tile__link {
+    cursor: pointer;
   }
 
   .tick,

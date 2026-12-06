@@ -8,12 +8,34 @@
    The lane is a JS track so it can ease to a stop under the pointer
    and glide back up, loop without a seam, and pause for keyboard
    focus while bringing the focused tile into view.
+
+   The strip is also a physical belt: grab it and it follows the
+   pointer, throw it and it keeps the velocity it was given while the
+   throw decays back into the idle drift.
    ------------------------------------------------------------------ */
 
 (() => {
   "use strict";
 
 const PROJECTS = [
+    {
+      name: "Spanish Library",
+      url: "https://abhinav-prabhakar.github.io/SpanishLibrary/",
+      img: "spanish",
+      ratio: 1440 / 900,
+      tags: ["Language", "Education"],
+      blurb:
+        "A six-volume Spanish course from A1 to C2 — 682 pages, 4,753 glossed words and five picture guides for Mexico City, written the way the city actually speaks.",
+    },
+    {
+      name: "Bengali Library",
+      url: "https://abhinav-prabhakar.github.io/BengaliLibrary/",
+      img: "bengali",
+      ratio: 1440 / 900,
+      tags: ["Language", "Education"],
+      blurb:
+        "A six-volume Bengali course from A1 to C2 — 751 pages, 3,829 glossed words and five picture guides for Kolkata, romanised on every line so the script can wait.",
+    },
     {
       name: "Projector",
       url: "https://abhinav-prabhakar.github.io/Projector/",
@@ -522,6 +544,7 @@ const PROJECTS = [
     root.addEventListener("pointerover", (event) => {
       const host = hostFor(event.target);
       if (!host) return;
+      if (root.classList.contains("is-dragging")) return;
       const video = host.querySelector(".hovervid");
       if (!video || reduce.matches) return;
       const pending = rewind.get(video);
@@ -585,7 +608,7 @@ const PROJECTS = [
           p.url ? `<span class="tile__arrow">${arrow}</span>` : ""
         }</span>`;
         const wrap = p.url
-          ? `<a class="tile__link" href="${p.url}" target="_blank" rel="noopener" aria-label="${p.name} — opens in a new tab">${inner}</a>`
+          ? `<a class="tile__link" href="${p.url}" target="_blank" rel="noopener" draggable="false" aria-label="${p.name} — opens in a new tab">${inner}</a>`
           : `<div class="tile__link">${inner}</div>`;
 
         return `
@@ -608,17 +631,25 @@ const PROJECTS = [
     for (const t of lanes) {
       if (!t.visible || !t.w || reduce.matches) continue;
 
+      /* a held belt does not drift; the pointer paints it directly */
+      if (t.dragging) {
+        t.vel = 0;
+        continue;
+      }
+
       const goal = t.paused ? 0 : t.speed;
       t.vel += (goal - t.vel) * (1 - Math.exp(-dt * 5));
       if (t.paused && t.vel < 0.05) t.vel = 0;
       if (t.vel > 0.05) alive = true;
 
-      t.x -= t.vel * t.dir * dt;
-      if (t.dir > 0) {
-        while (t.x <= -t.w) t.x += t.w;
-      } else {
-        while (t.x >= 0) t.x -= t.w;
-      }
+      /* the throw is a decaying velocity of its own, so a flick never
+         fights the idle drift; it fades and hands the belt back */
+      if (Math.abs(t.throwVel) > 1) alive = true;
+      t.throwVel *= Math.exp(-dt * 2.2);
+      if (Math.abs(t.throwVel) < 1) t.throwVel = 0;
+
+      t.x += (t.throwVel - t.vel * t.dir) * dt;
+      t.x = wrapIn(t.x, t.w, t.dir);
       t.track.style.transform = `translate3d(${t.x.toFixed(2)}px, 0, 0)`;
     }
 
@@ -631,6 +662,19 @@ const PROJECTS = [
     running = true;
     previous = performance.now();
     requestAnimationFrame(frame);
+  };
+
+  /* one group's width, wrapped so the belt is endless in either direction */
+  const wrapIn = (value, width, dir) => {
+    if (!width) return value;
+    if (dir > 0) {
+      while (value <= -width) value += width;
+      while (value >= 0) value -= width;
+    } else {
+      while (value >= 0) value -= width;
+      while (value <= -width) value += width;
+    }
+    return value;
   };
 
   function centerOn(t, tile) {
@@ -663,12 +707,132 @@ const PROJECTS = [
       speed,
       dir,
       vel: 0,
+      throwVel: 0,
+      dragging: false,
       paused: false,
       visible: true,
       start,
       measured: false,
     };
     lanes.push(t);
+
+    /* ---- drag ----
+       The strip behaves like a belt: a finger takes hold of it and it
+       tracks the pointer one-to-one, then carries the velocity of the
+       release until friction spends it and the idle drift resumes.
+       Capture is taken only after the gesture is unmistakably
+       horizontal, so a plain click still reaches the link and a
+       vertical swipe still scrolls the page. */
+    let grab = null;
+    let swallowClickUntil = 0;
+
+    const dragStart = (event) => {
+      if (reduce.matches || event.button !== 0 || !event.isPrimary) return;
+      if (!t.w) return;
+      grab = {
+        id: event.pointerId,
+        originX: event.clientX,
+        originY: event.clientY,
+        x: event.clientX,
+        time: event.timeStamp,
+        vel: 0,
+        moved: false,
+      };
+      /* taking hold of a moving belt stops it dead */
+      t.throwVel = 0;
+    };
+
+    const dragMove = (event) => {
+      if (!grab || event.pointerId !== grab.id) return;
+
+      const dxTotal = event.clientX - grab.originX;
+      const dyTotal = event.clientY - grab.originY;
+
+      if (!grab.moved) {
+        if (Math.abs(dxTotal) < 5) return;
+        /* mostly vertical: this gesture belongs to the page */
+        if (Math.abs(dxTotal) <= Math.abs(dyTotal)) {
+          grab = null;
+          return;
+        }
+
+        grab.moved = true;
+        t.dragging = true;
+        t.vel = 0;
+        host.classList.add("is-dragging");
+        sheet.classList.add("is-dragging");
+        try {
+          host.setPointerCapture(event.pointerId);
+        } catch (err) {}
+
+        /* a clip should not keep playing under the hand that is dragging */
+        sheet
+          .querySelectorAll(".is-playing")
+          .forEach((el) => el.classList.remove("is-playing"));
+        sheet.querySelectorAll(".hovervid").forEach((video) => video.pause());
+      }
+
+      const dt = Math.max(8, event.timeStamp - grab.time) / 1000;
+      const dx = event.clientX - grab.x;
+      grab.time = event.timeStamp;
+      grab.x = event.clientX;
+
+      t.x = wrapIn(t.x + dx, t.w, t.dir);
+      t.track.style.transform = `translate3d(${t.x.toFixed(2)}px, 0, 0)`;
+
+      /* exponential average: the last flick wins, pointer jitter does not */
+      grab.vel = grab.vel * 0.6 + (dx / dt) * 0.4;
+    };
+
+    const dragEnd = (event) => {
+      if (!grab || event.pointerId !== grab.id) return;
+      const moved = grab.moved;
+      /* a pointer that rested before lifting has nothing left to throw */
+      const stale = event.timeStamp - grab.time > 90;
+      const velocity = grab.vel;
+      grab = null;
+      if (!moved) return;
+
+      t.dragging = false;
+      t.throwVel =
+        event.type === "pointercancel" || stale
+          ? 0
+          : Math.min(2800, Math.max(-2800, velocity));
+      /* the release still produces a click on the tile it started over */
+      swallowClickUntil = performance.now() + 120;
+      host.classList.remove("is-dragging");
+      sheet.classList.remove("is-dragging");
+      nudge();
+    };
+
+    host.addEventListener("pointerdown", dragStart);
+    host.addEventListener("pointermove", dragMove);
+    host.addEventListener("pointerup", dragEnd);
+    host.addEventListener("pointercancel", dragEnd);
+
+    /* a window that loses focus mid-drag must not leave the belt stuck */
+    window.addEventListener("blur", () => {
+      if (!grab && !t.dragging) return;
+      grab = null;
+      t.dragging = false;
+      t.throwVel = 0;
+      host.classList.remove("is-dragging");
+      sheet.classList.remove("is-dragging");
+    });
+
+    host.addEventListener(
+      "click",
+      (event) => {
+        if (performance.now() > swallowClickUntil) return;
+        event.preventDefault();
+        event.stopPropagation();
+      },
+      true
+    );
+
+    host.addEventListener("dragstart", (event) => {
+      if (t.dragging || grab) event.preventDefault();
+    });
 
     const measure = () => {
       t.w = t.group.getBoundingClientRect().width;
@@ -689,9 +853,12 @@ const PROJECTS = [
       nudge();
     });
 
-    /* Keyboard focus stops the lane and brings the tile into view. */
+    /* Keyboard focus stops the lane and brings the tile into view — but
+       only keyboard focus. A pointer press also focuses the tile, and
+       centring on that would slide the belt out from under the hand. */
     host.addEventListener("focusin", (event) => {
       t.paused = true;
+      if (!event.target.matches(":focus-visible")) return;
       const tile = event.target.closest(".tile");
       if (tile) centerOn(t, tile);
     });
