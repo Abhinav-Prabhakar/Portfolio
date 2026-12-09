@@ -103,13 +103,34 @@
           <div class="work__stats">
             <p class="work__count" data-count>51 projects</p>
 
-            <div class="hackathons" aria-label="Hackathons: 4 gold, 1 silver, 1 bronze">
-              <p class="hackathons__cap">Hackathons</p>
-              <ul class="hackathons__list">
-                <li class="hackathons__pair"><span class="hackathons__n">4</span><img class="hackathons__icon" src="assets/emoji/medal-gold.webp" alt="" width="160" height="160"></li>
-                <li class="hackathons__pair"><span class="hackathons__n">1</span><img class="hackathons__icon" src="assets/emoji/medal-silver.webp" alt="" width="160" height="160"></li>
-                <li class="hackathons__pair"><span class="hackathons__n">1</span><img class="hackathons__icon" src="assets/emoji/medal-bronze.webp" alt="" width="160" height="160"></li>
-              </ul>
+            <div class="hackathons" data-hackathons>
+              <button class="hackathons__trigger" type="button" data-hack-toggle aria-haspopup="true" aria-expanded="false" aria-controls="hackathon-wins" aria-label="Hackathons: 4 gold, 1 silver, 1 bronze">
+                <span class="hackathons__cap">Hackathons</span>
+                <span class="hackathons__list" aria-hidden="true">
+                  <span class="hackathons__pair"><span class="hackathons__n">4</span><img class="hackathons__icon" src="assets/emoji/medal-gold.webp" alt="" width="160" height="160"></span>
+                  <span class="hackathons__pair"><span class="hackathons__n">1</span><img class="hackathons__icon" src="assets/emoji/medal-silver.webp" alt="" width="160" height="160"></span>
+                  <span class="hackathons__pair"><span class="hackathons__n">1</span><img class="hackathons__icon" src="assets/emoji/medal-bronze.webp" alt="" width="160" height="160"></span>
+                </span>
+              </button>
+
+              <!-- Hackathon wins. Replace each placeholder name + href with the real
+                   hackathon — its own site where it has one, otherwise its Unstop
+                   page. One row per win, grouped gold / silver / bronze. -->
+              <div class="hackathons__pop" id="hackathon-wins">
+                <p class="sr-only">Hackathons won — 4 gold, 1 silver, 1 bronze</p>
+                <ul class="hack-pop__list" aria-label="Gold wins">
+                  <li><a class="hack-pop__link" href="#" target="_blank" rel="noopener"><img class="hack-pop__icon" src="assets/emoji/medal-gold.webp" alt="" width="160" height="160" aria-hidden="true"><span class="hack-pop__name"><span class="sr-only">Gold — </span>Gold hackathon 1</span><span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+                  <li><a class="hack-pop__link" href="#" target="_blank" rel="noopener"><img class="hack-pop__icon" src="assets/emoji/medal-gold.webp" alt="" width="160" height="160" aria-hidden="true"><span class="hack-pop__name"><span class="sr-only">Gold — </span>Gold hackathon 2</span><span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+                  <li><a class="hack-pop__link" href="#" target="_blank" rel="noopener"><img class="hack-pop__icon" src="assets/emoji/medal-gold.webp" alt="" width="160" height="160" aria-hidden="true"><span class="hack-pop__name"><span class="sr-only">Gold — </span>Gold hackathon 3</span><span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+                  <li><a class="hack-pop__link" href="#" target="_blank" rel="noopener"><img class="hack-pop__icon" src="assets/emoji/medal-gold.webp" alt="" width="160" height="160" aria-hidden="true"><span class="hack-pop__name"><span class="sr-only">Gold — </span>Gold hackathon 4</span><span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+                </ul>
+                <ul class="hack-pop__list" aria-label="Silver win">
+                  <li><a class="hack-pop__link" href="#" target="_blank" rel="noopener"><img class="hack-pop__icon" src="assets/emoji/medal-silver.webp" alt="" width="160" height="160" aria-hidden="true"><span class="hack-pop__name"><span class="sr-only">Silver — </span>Silver hackathon</span><span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+                </ul>
+                <ul class="hack-pop__list" aria-label="Bronze win">
+                  <li><a class="hack-pop__link" href="#" target="_blank" rel="noopener"><img class="hack-pop__icon" src="assets/emoji/medal-bronze.webp" alt="" width="160" height="160" aria-hidden="true"><span class="hack-pop__name"><span class="sr-only">Bronze — </span>Bronze hackathon</span><span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>

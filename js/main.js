@@ -439,6 +439,81 @@
     });
   }
 
+  /* ---------------- hackathon wins ----------------
+     One open state, owned here: the section carries .is-open, and the
+     card shows for that — or, on a screen that can hover, while the
+     pointer is on the row. A mouse click does nothing, because the
+     hover already has it open; a tap (there is no hover to lean on)
+     and a keyboard press (a click with no pointer behind it) toggle
+     it. Tabbing in opens it too, phoning the focus ring in as proof
+     it was the keyboard asking. Escape closes it and stands the
+     reader back on the row — without that same focus reopening it. */
+
+  const hackathons = $("[data-hackathons]");
+  const hackToggle = hackathons ? $("[data-hack-toggle]", hackathons) : null;
+
+  if (hackathons && hackToggle) {
+    const touchOnly = window.matchMedia("(hover: none)");
+    const hoverable = window.matchMedia("(hover: hover)");
+    const isOpen = () => hackathons.classList.contains("is-open");
+    const setOpen = (open) => {
+      hackathons.classList.toggle("is-open", open);
+      hackToggle.setAttribute("aria-expanded", String(open));
+    };
+    /* Escape returns focus to the row on purpose; that landing must
+       not be mistaken for the reader tabbing in */
+    let suppressFocus = false;
+    const settle = () =>
+      hackToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen() || (hoverable.matches && hackathons.matches(":hover")))
+      );
+
+    hackToggle.addEventListener("click", (event) => {
+      if (touchOnly.matches || event.detail === 0) setOpen(!isOpen());
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      if (!isOpen() || hackathons.contains(event.target)) return;
+      setOpen(false);
+      settle();
+    });
+
+    hackathons.addEventListener("pointerenter", () => {
+      if (hoverable.matches) hackToggle.setAttribute("aria-expanded", "true");
+    });
+    hackathons.addEventListener("pointerleave", settle);
+
+    hackathons.addEventListener("focusin", (event) => {
+      if (suppressFocus) {
+        suppressFocus = false;
+        return;
+      }
+      /* a mouse press focuses too, and must not pin the card open past
+         the hover; a link, though, can only be focused while the card
+         is already showing, so landing on one always opens it */
+      if (event.target === hackToggle && !event.target.matches(":focus-visible"))
+        return;
+      setOpen(true);
+    });
+    hackathons.addEventListener("focusout", (event) => {
+      if (hackathons.contains(event.relatedTarget)) return;
+      hackathons.classList.remove("is-open");
+      settle();
+    });
+
+    hackathons.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      const wasOnRow = document.activeElement === hackToggle;
+      setOpen(false);
+      settle();
+      suppressFocus = true;
+      hackToggle.focus();
+      if (wasOnRow) suppressFocus = false;
+      else setTimeout(() => (suppressFocus = false), 0);
+    });
+  }
+
   /* ---------------- press ----------------
      Every clickable dips under the finger and springs back. The dip is
      anchored where the pointer landed, not at the centre, so a control
@@ -447,7 +522,7 @@
 
   const pressTarget = (node) =>
     node instanceof Element
-      ? node.closest("button, a.footer__link, a.tile__link")
+      ? node.closest("button, a.footer__link, a.tile__link, a.hack-pop__link")
       : null;
 
   /* a tile presses its screenshot, not its caption */

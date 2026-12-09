@@ -355,29 +355,53 @@ body {
 }
 
 /* ---------- hackathons ----------
-   Gold, silver and bronze as counts, on the project line. One quiet row. */
+   Gold, silver and bronze as counts, on the project line. One quiet row.
+   Hovering (or focusing, or tapping on a touch screen) opens the wins
+   underneath — one row per hackathon, grouped by medal, each row a link
+   to that hackathon's own site, or its Unstop page where it has none. */
 
 .hackathons {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  position: relative;
   margin-top: 9px;
 }
 
+.hackathons__trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* a little air around the row, taken back from the layout, so the hover
+     and touch target is bigger than the ink */
+  margin: -6px -4px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  scale: var(--press, 1);
+  transform-origin: var(--ox, 50%) var(--oy, 50%);
+  transition: scale var(--press-t, 0.24s) var(--ease-settle);
+}
+
+.hackathons__trigger[data-pressing] {
+  --press: 0.96;
+}
+
 .hackathons__cap {
-  margin: 0;
   font-size: 10.5px;
   line-height: 1;
   letter-spacing: 0.015em;
   color: var(--ink-faint);
+  transition: color 0.3s var(--ease);
 }
 
 .hackathons__list {
   display: flex;
   align-items: center;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .hackathons__pair {
@@ -402,6 +426,145 @@ body {
   display: block;
   width: 18px;
   height: 18px;
+}
+
+/* the card waits below the row, dissolved out; whichever way it was
+   invited open — hover, focus, or a tap — it settles in from the corner
+   it hangs from */
+.hackathons__pop {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: -4px;
+  z-index: 30;
+  width: min(288px, calc(100vw - 40px));
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow-2);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 -4px;
+  scale: 0.98;
+  transform-origin: calc(100% - 18px) 0;
+  pointer-events: none;
+  transition: opacity 0.18s var(--ease-out),
+    translate 0.22s var(--ease-out), scale 0.22s var(--ease-out),
+    background-color 0.26s var(--ease), border-color 0.26s var(--ease),
+    box-shadow 0.26s var(--ease), visibility 0s linear 0.22s;
+}
+
+/* the gap below the row is bridged in the card's own hover, so the
+   pointer can travel down into it without the card folding away */
+.hackathons__pop::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 14px;
+}
+
+.hackathons.is-open .hackathons__pop {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  scale: 1;
+  pointer-events: auto;
+  transition: opacity 0.18s var(--ease-out),
+    translate 0.22s var(--ease-out), scale 0.22s var(--ease-out),
+    background-color 0.26s var(--ease), border-color 0.26s var(--ease),
+    box-shadow 0.26s var(--ease), visibility 0s;
+}
+
+@media (hover: hover) {
+  .hackathons:hover .hackathons__pop {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    scale: 1;
+    pointer-events: auto;
+    transition: opacity 0.18s var(--ease-out),
+      translate 0.22s var(--ease-out), scale 0.22s var(--ease-out),
+      background-color 0.26s var(--ease), border-color 0.26s var(--ease),
+      box-shadow 0.26s var(--ease), visibility 0s;
+  }
+
+  .hackathons:hover .hackathons__cap {
+    color: var(--ink-soft);
+  }
+
+  .hack-pop__link:hover {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .hack-pop__link:hover .hack-pop__arrow {
+    opacity: 1;
+    transform: none;
+    color: var(--ink);
+  }
+}
+
+.hack-pop__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hack-pop__list + .hack-pop__list {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid var(--line);
+}
+
+.hack-pop__link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.25;
+  text-decoration: none;
+  scale: var(--press, 1);
+  transform-origin: var(--ox, 50%) var(--oy, 50%);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease),
+    scale var(--press-t, 0.24s) var(--ease-settle);
+}
+
+.hack-pop__link:focus-visible {
+  outline-offset: -2px;
+}
+
+.hack-pop__icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.hack-pop__name {
+  flex: 1;
+  min-width: 0;
+}
+
+.hack-pop__arrow {
+  display: block;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--ink-faint);
+  opacity: 0;
+  transform: translate(-3px, 2px);
+  transition: opacity 0.35s var(--ease), transform 0.45s var(--ease-out),
+    color 0.3s var(--ease);
+}
+
+.hack-pop__arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .hero__line {
@@ -837,6 +1000,13 @@ body {
     padding-top: clamp(72px, 16vh, 140px);
   }
 
+  /* no hover on a phone, so the row is tapped: give the finger a
+     bigger target to tap, taken back from the layout as before */
+  .hackathons__trigger {
+    margin: -9px -6px;
+    padding: 9px 6px;
+  }
+
   .hero__title {
     font-size: clamp(2.35rem, 12.6vw, 3.6rem);
     letter-spacing: -0.035em;
@@ -925,6 +1095,10 @@ body {
   .tile__name,
   .tile__arrow,
   .footer__link,
+  .hackathons__trigger,
+  .hackathons__pop,
+  .hack-pop__link,
+  .hack-pop__arrow,
   .hovervid {
     transition: none;
   }
