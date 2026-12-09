@@ -494,12 +494,16 @@ body {
     color: var(--ink-soft);
   }
 
-  .hack-pop__link:hover {
+  a.hack-pop__link:hover {
     background: var(--surface);
     color: var(--ink);
   }
 
-  .hack-pop__link:hover .hack-pop__arrow {
+  a.hack-pop__link:hover .hack-pop__desc {
+    color: var(--ink-soft);
+  }
+
+  a.hack-pop__link:hover .hack-pop__arrow {
     opacity: 1;
     transform: none;
     color: var(--ink);
@@ -518,9 +522,10 @@ body {
   border-top: 1px solid var(--line);
 }
 
-.hack-pop__link {
+.hack-pop__link,
+.hack-pop__row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 9px;
   padding: 8px 10px;
   border-radius: 11px;
@@ -542,6 +547,7 @@ body {
   flex: none;
   width: 16px;
   height: 16px;
+  margin-top: 2px;
 }
 
 .hack-pop__name {
@@ -549,11 +555,21 @@ body {
   min-width: 0;
 }
 
+.hack-pop__desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--ink-faint);
+  transition: color 0.3s var(--ease);
+}
+
 .hack-pop__arrow {
   display: block;
   flex: none;
   width: 13px;
   height: 13px;
+  margin-top: 4px;
   color: var(--ink-faint);
   opacity: 0;
   transform: translate(-3px, 2px);
@@ -1098,6 +1114,7 @@ body {
   .hackathons__trigger,
   .hackathons__pop,
   .hack-pop__link,
+  .hack-pop__desc,
   .hack-pop__arrow,
   .hovervid {
     transition: none;

@@ -113,22 +113,58 @@
                 </span>
               </button>
 
-              <!-- Hackathon wins. Replace each placeholder name + href with the real
-                   hackathon — its own site where it has one, otherwise its Unstop
-                   page. One row per win, grouped gold / silver / bronze. -->
+              <!-- Hackathon wins, grouped gold / silver / bronze. Each row links to
+                   the hackathon's own site, or its Unstop page where it has one;
+                   where neither survives, the organisers' own post about the
+                   event. Codethon ’22 and the Methodist College hackathon are
+                   unlinked — no listing for either survives anywhere. -->
               <div class="hackathons__pop" id="hackathon-wins">
                 <p class="sr-only">Hackathons won — 4 gold, 1 silver, 1 bronze</p>
                 <ul class="hack-pop__list" aria-label="Gold wins">
-                  <li><a class="hack-pop__link" href="#" target="_blank" rel="noopener"><img class="hack-pop__icon" src="assets/emoji/medal-gold.webp" alt="" width="160" height="160" aria-hidden="true"><span class="hack-pop__name"><span class="sr-only">Gold — </span>Gold hackathon 1</span><span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-                  <li><a class="hack-pop__link" href="#" target="_blank" rel="noopener"><img class="hack-pop__icon" src="assets/emoji/medal-gold.webp" alt="" width="160" height="160" aria-hidden="true"><span class="hack-pop__name"><span class="sr-only">Gold — </span>Gold hackathon 2</span><span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-                  <li><a class="hack-pop__link" href="#" target="_blank" rel="noopener"><img class="hack-pop__icon" src="assets/emoji/medal-gold.webp" alt="" width="160" height="160" aria-hidden="true"><span class="hack-pop__name"><span class="sr-only">Gold — </span>Gold hackathon 3</span><span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-                  <li><a class="hack-pop__link" href="#" target="_blank" rel="noopener"><img class="hack-pop__icon" src="assets/emoji/medal-gold.webp" alt="" width="160" height="160" aria-hidden="true"><span class="hack-pop__name"><span class="sr-only">Gold — </span>Gold hackathon 4</span><span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+                  <li>
+                    <a class="hack-pop__link" href="https://www.instagram.com/p/DVnWDofiQEa" target="_blank" rel="noopener">
+                      <img class="hack-pop__icon" src="assets/emoji/medal-gold.webp" alt="" width="160" height="160" aria-hidden="true">
+                      <span class="hack-pop__name"><span class="sr-only">Gold — </span>HackForge — CMRIT Hackathon 2026<span class="hack-pop__desc">IoT hydroponic system with TF for disease detection</span></span>
+                      <span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="hack-pop__link" href="https://unstop.com/hackathons/promptothon-2026-ai-edition-24-hour-hackathon-avn-institute-of-engineering-and-technology-avn-iet-ramdaspally-1744294" target="_blank" rel="noopener">
+                      <img class="hack-pop__icon" src="assets/emoji/medal-gold.webp" alt="" width="160" height="160" aria-hidden="true">
+                      <span class="hack-pop__name"><span class="sr-only">Gold — </span>Promptothon — AVN Hackathon 2026<span class="hack-pop__desc">Personalised event suggestions for students</span></span>
+                      <span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="hack-pop__link" href="https://coderesurrection.com/" target="_blank" rel="noopener">
+                      <img class="hack-pop__icon" src="assets/emoji/medal-gold.webp" alt="" width="160" height="160" aria-hidden="true">
+                      <span class="hack-pop__name"><span class="sr-only">Gold — </span>Code Resurrection — Hackathon Raptors<span class="hack-pop__desc">Highest score on the scoreboard — the prize was awarded elsewhere after an issue at their end.</span></span>
+                      <span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li>
+                    <span class="hack-pop__link hack-pop__row">
+                      <img class="hack-pop__icon" src="assets/emoji/medal-gold.webp" alt="" width="160" height="160" aria-hidden="true">
+                      <span class="hack-pop__name"><span class="sr-only">Gold — </span>Codethon ’22<span class="hack-pop__desc">2022 · online · for high-school students — name as remembered</span></span>
+                    </span>
+                  </li>
                 </ul>
                 <ul class="hack-pop__list" aria-label="Silver win">
-                  <li><a class="hack-pop__link" href="#" target="_blank" rel="noopener"><img class="hack-pop__icon" src="assets/emoji/medal-silver.webp" alt="" width="160" height="160" aria-hidden="true"><span class="hack-pop__name"><span class="sr-only">Silver — </span>Silver hackathon</span><span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+                  <li>
+                    <a class="hack-pop__link" href="https://luma.com/dbhackblr1" target="_blank" rel="noopener">
+                      <img class="hack-pop__icon" src="assets/emoji/medal-silver.webp" alt="" width="160" height="160" aria-hidden="true">
+                      <span class="hack-pop__name"><span class="sr-only">Silver — </span>Databricks Campus Hackathon 2026<span class="hack-pop__desc">Personalised event suggestions for students</span></span>
+                      <span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
                 </ul>
                 <ul class="hack-pop__list" aria-label="Bronze win">
-                  <li><a class="hack-pop__link" href="#" target="_blank" rel="noopener"><img class="hack-pop__icon" src="assets/emoji/medal-bronze.webp" alt="" width="160" height="160" aria-hidden="true"><span class="hack-pop__name"><span class="sr-only">Bronze — </span>Bronze hackathon</span><span class="hack-pop__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+                  <li>
+                    <span class="hack-pop__link hack-pop__row">
+                      <img class="hack-pop__icon" src="assets/emoji/medal-bronze.webp" alt="" width="160" height="160" aria-hidden="true">
+                      <span class="hack-pop__name"><span class="sr-only">Bronze — </span>Methodist College Hackathon 2026<span class="hack-pop__desc">Automated intake &amp; triage for hospitals</span></span>
+                    </span>
+                  </li>
                 </ul>
               </div>
             </div>
