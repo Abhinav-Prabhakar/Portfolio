@@ -145,16 +145,6 @@ const PROJECTS = [
         "A six-volume Bengali course from A1 to C2 — 751 pages, 3,829 glossed words and five picture guides for Kolkata, romanised on every line so the script can wait.",
     },
     {
-      name: "Projector",
-      url: "https://abhinav-prabhakar.github.io/Projector/",
-      img: "projector",
-      video: "projector",
-      ratio: 1440 / 946,
-      tags: ["3D", "Simulation"],
-      blurb:
-        "A photoreal cinema auditorium built entirely in code — no models, no textures, no photos — with velvet curtains, a projector beam in the haze and ten live console controls.",
-    },
-    {
       name: "Meridian Station",
       url: "https://abhinav-prabhakar.github.io/MeridianStation/",
       img: "meridianstation",
