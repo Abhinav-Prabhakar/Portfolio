@@ -2,8 +2,8 @@
    Selected work
 
    Three lanes of bare thumbnails drifting at different speeds. Every
-   project that ships a screenshot in its README is here; where the
-   README has a GIF, the tile plays it on hover.
+   project with a screenshot is here; wherever a project has a demo
+   clip — its README GIF or a recorded tour — the tile plays it on hover.
 
    The lane is a JS track so it can ease to a stop under the pointer
    and glide back up, loop without a seam, and pause for keyboard
@@ -22,6 +22,7 @@ const PROJECTS = [
       name: "LLMsExplained",
       url: "https://abhinav-prabhakar.github.io/LLMsExplained/",
       img: "llms",
+      video: "llms",
       ratio: 1440 / 900,
       tags: ["AI", "Education"],
       blurb:
@@ -31,6 +32,7 @@ const PROJECTS = [
       name: "Lunchly",
       url: "https://lunchly-flax.vercel.app",
       img: "lunchly",
+      video: "lunchly",
       ratio: 1440 / 900,
       tags: ["Health", "AI"],
       blurb:
@@ -40,6 +42,7 @@ const PROJECTS = [
       name: "Valor",
       url: "https://abhinav-prabhakar.github.io/Valor/",
       img: "valor",
+      video: "valor",
       ratio: 1440 / 900,
       tags: ["Productivity", "Games"],
       blurb:
@@ -49,6 +52,7 @@ const PROJECTS = [
       name: "Abyssal",
       url: "https://abhinav-prabhakar.github.io/Abyssal/",
       img: "abyssal",
+      video: "abyssal",
       ratio: 1440 / 900,
       tags: ["3D", "Simulation"],
       blurb:
@@ -58,6 +62,7 @@ const PROJECTS = [
       name: "Bookmove",
       url: "https://abhinav-prabhakar.github.io/Bookmove/",
       img: "bookmove",
+      video: "bookmove",
       ratio: 1440 / 900,
       tags: ["Chess", "Learning"],
       blurb:
@@ -67,6 +72,7 @@ const PROJECTS = [
       name: "Kindred",
       url: "https://abhinav-prabhakar.github.io/Kindred/",
       img: "kindred",
+      video: "kindred",
       ratio: 1440 / 900,
       tags: ["Civic", "Community"],
       blurb:
@@ -76,6 +82,7 @@ const PROJECTS = [
       name: "GroceryRun",
       url: "https://abhinav-prabhakar.github.io/GroceryRun/",
       img: "groceryrun",
+      video: "groceryrun",
       ratio: 1440 / 900,
       tags: ["3D", "Commerce"],
       blurb:
@@ -85,6 +92,7 @@ const PROJECTS = [
       name: "Oracle",
       url: "https://github.com/Abhinav-Prabhakar/Oracle",
       img: "oracle",
+      video: "oracle",
       ratio: 1440 / 900,
       tags: ["macOS", "AI"],
       blurb:
@@ -94,6 +102,7 @@ const PROJECTS = [
       name: "Runway",
       url: "https://github.com/Abhinav-Prabhakar/Runway",
       img: "runway",
+      video: "runway",
       ratio: 1440 / 900,
       tags: ["AI", "Voice"],
       blurb:
@@ -103,6 +112,7 @@ const PROJECTS = [
       name: "Bitstorm",
       url: "https://abhinav-prabhakar.github.io/Bitstorm/",
       img: "bitstorm",
+      video: "bitstorm",
       ratio: 1440 / 900,
       tags: ["Education", "Web"],
       blurb:
@@ -112,6 +122,7 @@ const PROJECTS = [
       name: "Funding Explorer",
       url: "https://abhinav-prabhakar.github.io/FundingExplorer/",
       img: "fundingexplorer",
+      video: "fundingexplorer",
       ratio: 1440 / 900,
       tags: ["Data", "Finance"],
       blurb:
@@ -121,6 +132,7 @@ const PROJECTS = [
       name: "SeatCheck",
       url: "https://abhinav-prabhakar.github.io/SeatCheck/",
       img: "seatcheck",
+      video: "seatcheck",
       ratio: 1440 / 900,
       tags: ["3D", "Simulation"],
       blurb:
@@ -130,6 +142,7 @@ const PROJECTS = [
       name: "Spanish Library",
       url: "https://abhinav-prabhakar.github.io/SpanishLibrary/",
       img: "spanish",
+      video: "spanish",
       ratio: 1440 / 900,
       tags: ["Language", "Education"],
       blurb:
@@ -148,6 +161,7 @@ const PROJECTS = [
       name: "Meridian Station",
       url: "https://abhinav-prabhakar.github.io/MeridianStation/",
       img: "meridianstation",
+      video: "meridianstation",
       ratio: 1440 / 810,
       tags: ["3D", "Games"],
       blurb:
@@ -167,6 +181,7 @@ const PROJECTS = [
       name: "Monsoon",
       url: "https://abhinav-prabhakar.github.io/Monsoon/",
       img: "monsoon",
+      video: "monsoon",
       ratio: 1440 / 857,
       tags: ["Data", "Maps"],
       blurb:
@@ -196,6 +211,7 @@ const PROJECTS = [
       name: "Aperture",
       url: "https://abhinav-prabhakar.github.io/Aperture/",
       img: "aperture",
+      video: "aperture",
       ratio: 1440 / 900,
       tags: ["Design", "Developer"],
       blurb:
@@ -224,6 +240,7 @@ const PROJECTS = [
       name: "QuestionSpace",
       url: "https://abhinav-prabhakar.github.io/QuestionSpace/",
       img: "questionspace",
+      video: "questionspace",
       ratio: 1440 / 900,
       tags: ["Education", "Games"],
       blurb:
@@ -261,6 +278,7 @@ const PROJECTS = [
       name: "LeetCode Rank",
       url: "https://abhinav-prabhakar.github.io/LeetCodeRankStudy/",
       img: "leetcoderank",
+      video: "leetcoderank",
       ratio: 1440 / 900,
       tags: ["Data", "Education"],
       blurb:
@@ -270,6 +288,7 @@ const PROJECTS = [
       name: "Teacher",
       url: "https://teacher-ten-theta.vercel.app/",
       img: "teacher",
+      video: "teacher",
       ratio: 1600 / 1200,
       tags: ["AI", "Education"],
       blurb:
@@ -299,6 +318,7 @@ const PROJECTS = [
       name: "Pantry",
       url: "https://pantry-lac-mu.vercel.app/",
       img: "pantry",
+      video: "pantry",
       ratio: 1600 / 1000,
       tags: ["Health", "Data"],
       blurb:
@@ -336,6 +356,7 @@ const PROJECTS = [
       name: "Cue",
       url: "https://abhinav-prabhakar.github.io/CueScreenWriter/",
       img: "cue",
+      video: "cue",
       ratio: 1600 / 1000,
       tags: ["macOS", "Writing"],
       blurb:
@@ -345,6 +366,7 @@ const PROJECTS = [
       name: "Gigwire",
       url: "https://abhinav-prabhakar.github.io/Gigwire/",
       img: "gigwire",
+      video: "gigwire",
       ratio: 1440 / 1080,
       tags: ["Music", "Community"],
       blurb:
@@ -354,6 +376,7 @@ const PROJECTS = [
       name: "KeyChange",
       url: "https://abhinav-prabhakar.github.io/KeyChange/",
       img: "keychange",
+      video: "keychange",
       ratio: 1600 / 1111,
       tags: ["Music", "macOS"],
       blurb:
@@ -383,6 +406,7 @@ const PROJECTS = [
       name: "PAO",
       url: "https://abhinav-prabhakar.github.io/PAO/",
       img: "pao",
+      video: "pao",
       ratio: 1440 / 1000,
       tags: ["Memory", "Web"],
       blurb:
@@ -392,6 +416,7 @@ const PROJECTS = [
       name: "Justice Leagues",
       url: "https://abhinav-prabhakar.github.io/JusticeLeagues/",
       img: "justice",
+      video: "justice",
       ratio: 1440 / 1000,
       tags: ["Civic", "Community"],
       blurb:
@@ -401,6 +426,7 @@ const PROJECTS = [
       name: "GitCode",
       url: "https://abhinav-prabhakar.github.io/GitCode/",
       img: "gitcode",
+      video: "gitcode",
       ratio: 1440 / 900,
       tags: ["Developer", "Education"],
       blurb:
@@ -428,6 +454,7 @@ const PROJECTS = [
       name: "MaxWell",
       url: "https://max-well-tau.vercel.app",
       img: "maxwell",
+      video: "maxwell",
       ratio: 1200 / 750,
       tags: ["Health", "AI"],
       blurb:
@@ -466,6 +493,7 @@ const PROJECTS = [
       name: "Cellular Analysis",
       url: "https://abhinav-prabhakar.github.io/CellularAnalysis/",
       img: "cellular",
+      video: "cellular",
       ratio: 1600 / 1616,
       tags: ["Engineering", "Education"],
       blurb:
@@ -514,6 +542,7 @@ const PROJECTS = [
       name: "Parlor",
       url: "https://abhinav-prabhakar.github.io/Parlor/",
       img: "parlor",
+      video: "parlor",
       ratio: 1600 / 1142,
       tags: ["Data", "Commerce"],
       blurb:
@@ -552,6 +581,7 @@ const PROJECTS = [
       name: "Warden",
       url: "https://warden-eight-theta.vercel.app",
       img: "warden",
+      video: "warden",
       ratio: 1600 / 894,
       tags: ["Health", "AI"],
       blurb:
@@ -588,6 +618,7 @@ const PROJECTS = [
       name: "Verge",
       url: "https://verge-sandy.vercel.app",
       img: "verge",
+      video: "verge",
       ratio: 1600 / 886,
       tags: ["Civic", "Data"],
       blurb:
@@ -622,8 +653,8 @@ const PROJECTS = [
 
   const arrow = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-  /* README GIFs are re-encoded as muted MP4 loops. They stay unloaded
-     until a pointer actually lands on the tile. */
+  /* Demo clips — README GIFs and recorded tours — are served as muted
+     MP4 loops. They stay unloaded until a pointer lands on the tile. */
   const hoverVideo = (p) =>
     p.video
       ? `<video class="hovervid" src="assets/projects/video/${p.video}.mp4" muted loop playsinline preload="none" poster="${shot(
