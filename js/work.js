@@ -19,6 +19,114 @@
 
 const PROJECTS = [
     {
+      name: "LLMsExplained",
+      url: "https://abhinav-prabhakar.github.io/LLMsExplained/",
+      img: "llms",
+      ratio: 1440 / 900,
+      tags: ["AI", "Education"],
+      blurb:
+        "Seven hand-drawn field books and six workshops that rebuild GPT-2, Llama 3, BERT, Mixtral, Qwen 2.5 and Gemma 2 from scratch — 200 chapters, every page drawn and playable.",
+    },
+    {
+      name: "Lunchly",
+      url: "https://lunchly-flax.vercel.app",
+      img: "lunchly",
+      ratio: 1440 / 900,
+      tags: ["Health", "AI"],
+      blurb:
+        "Photograph a packed lunchbox and get an honest score, the foods most likely to come home untouched, one swap for tomorrow, and a five-day plan that learns from the answer.",
+    },
+    {
+      name: "Valor",
+      url: "https://abhinav-prabhakar.github.io/Valor/",
+      img: "valor",
+      ratio: 1440 / 900,
+      tags: ["Productivity", "Games"],
+      blurb:
+        "Eight disciplines on one journey: an ember-lit dashboard of ranks, relics, seals and trophies that saves every deed in your browser and marks each milestone with a ceremony.",
+    },
+    {
+      name: "Abyssal",
+      url: "https://abhinav-prabhakar.github.io/Abyssal/",
+      img: "abyssal",
+      ratio: 1440 / 900,
+      tags: ["3D", "Simulation"],
+      blurb:
+        "A 64-metre deep-ocean research submarine dives from dawn on the surface to the abyss — five compartments to walk, 26 stations to work and 12,000 creatures outside the hull.",
+    },
+    {
+      name: "Bookmove",
+      url: "https://abhinav-prabhakar.github.io/Bookmove/",
+      img: "bookmove",
+      ratio: 1440 / 900,
+      tags: ["Chess", "Learning"],
+      blurb:
+        "How to Reassess Your Chess rebuilt for the browser — import a PDF you already own, keep the board docked beside the page, and drill each imbalance against Stockfish.",
+    },
+    {
+      name: "Kindred",
+      url: "https://abhinav-prabhakar.github.io/Kindred/",
+      img: "kindred",
+      ratio: 1440 / 900,
+      tags: ["Civic", "Community"],
+      blurb:
+        "Find community projects that fit the hour, skill or few pounds you actually have, keep a quiet plot of your giving, and keep every request and note on your own device.",
+    },
+    {
+      name: "GroceryRun",
+      url: "https://abhinav-prabhakar.github.io/GroceryRun/",
+      img: "groceryrun",
+      ratio: 1440 / 900,
+      tags: ["3D", "Commerce"],
+      blurb:
+        "Paste a shopping list and get a walking route through a two-level 3D market — heavy things where they belong, the cold run last, and a family shop that hands off live.",
+    },
+    {
+      name: "Oracle",
+      url: "https://github.com/Abhinav-Prabhakar/Oracle",
+      img: "oracle",
+      ratio: 1440 / 900,
+      tags: ["macOS", "AI"],
+      blurb:
+        "Cmd+Shift+Space and speak: a native menu-bar voice assistant with 13 tools across the web, the Mac, files and shell — and a confirmation before it runs anything destructive.",
+    },
+    {
+      name: "Runway",
+      url: "https://github.com/Abhinav-Prabhakar/Runway",
+      img: "runway",
+      ratio: 1440 / 900,
+      tags: ["AI", "Voice"],
+      blurb:
+        "An ignition sequence and a glowing orb hide a full voice-agent loop — speech in, streamed answer out, four personas and a demo mode that runs without an API key.",
+    },
+    {
+      name: "Bitstorm",
+      url: "https://abhinav-prabhakar.github.io/Bitstorm/",
+      img: "bitstorm",
+      ratio: 1440 / 900,
+      tags: ["Education", "Web"],
+      blurb:
+        "BITSAT practice at real exam pace: a per-question timer, full mock exams with a question palette, analytics and a mistake book that remembers every miss.",
+    },
+    {
+      name: "Funding Explorer",
+      url: "https://abhinav-prabhakar.github.io/FundingExplorer/",
+      img: "fundingexplorer",
+      ratio: 1440 / 900,
+      tags: ["Data", "Finance"],
+      blurb:
+        "An atlas of 2026 startup capital — 815 equity rounds and $13.1B across 59 markets, with every chart acting as a filter and every column sortable.",
+    },
+    {
+      name: "SeatCheck",
+      url: "https://abhinav-prabhakar.github.io/SeatCheck/",
+      img: "seatcheck",
+      ratio: 1440 / 900,
+      tags: ["3D", "Simulation"],
+      blurb:
+        "276 seats in Screen Eleven, measured before you book — click one and the camera sits you down, with screen angles, neck pitch, sightlines and nearest exits in numbers.",
+    },
+    {
       name: "Spanish Library",
       url: "https://abhinav-prabhakar.github.io/SpanishLibrary/",
       img: "spanish",
